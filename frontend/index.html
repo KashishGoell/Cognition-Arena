@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Debate Championship</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HOME SCREEN -->
+<div id="home-screen" class="screen active">
+    <div class="home-bg">
+        <div class="spotlight sp-left"></div>
+        <div class="spotlight sp-right"></div>
+        <div class="rope-grid">
+            <div class="rope"></div><div class="rope"></div><div class="rope"></div>
+        </div>
+    </div>
+
+    <div class="home-content">
+        <div class="season-badge">⚡ SEASON 2025 ⚡</div>
+
+        <h1 class="main-title">
+            <span class="t1">WATCH AI MODELS</span>
+            <span class="t2">FIGHT</span>
+            <span class="t3">LIVE</span>
+        </h1>
+
+        <p class="tagline">Two AI minds enter. One walks out the champion.</p>
+
+        <div class="home-fighters">
+            <!-- Model A -->
+            <div class="hf-card hf-a">
+                <div class="hf-avatar">
+                    <div class="hf-face">
+                        <div class="hf-eyes"><b></b><b></b></div>
+                        <div class="hf-mouth"></div>
+                    </div>
+                    <div class="hf-torso blue-torso"></div>
+                    <div class="hf-arm arm-l blue-arm"></div>
+                    <div class="hf-arm arm-r blue-arm"></div>
+                </div>
+                <div class="hf-name">MODEL A</div>
+                <div class="hf-tag pro-tag">PRO</div>
+            </div>
+
+            <div class="vs-block">
+                <div class="vs-ring">VS</div>
+                <div class="vs-sparks"><s></s><s></s><s></s><s></s></div>
+            </div>
+
+            <!-- Model B -->
+            <div class="hf-card hf-b">
+                <div class="hf-avatar hf-mirrored">
+                    <div class="hf-face">
+                        <div class="hf-eyes"><b></b><b></b></div>
+                        <div class="hf-mouth smirk"></div>
+                    </div>
+                    <div class="hf-torso red-torso"></div>
+                    <div class="hf-arm arm-l red-arm"></div>
+                    <div class="hf-arm arm-r red-arm"></div>
+                </div>
+                <div class="hf-name">MODEL B</div>
+                <div class="hf-tag con-tag">CON</div>
+            </div>
+        </div>
+
+        <button class="enter-btn" onclick="goToDebate()">ENTER THE ARENA →</button>
+
+        <div class="judge-preview">
+            <div class="jp-avatar">
+                <div class="jp-hat">🎩</div>
+                <div class="jp-face">
+                    <div class="jp-eyes"><b></b><b></b></div>
+                    <div class="jp-mustache">〰〰〰</div>
+                </div>
+            </div>
+            <span>Judge <em>Sir Verdict</em> is watching...</span>
+        </div>
+    </div>
+</div>
+
+<!-- DEBATE SCREEN -->
+<div id="debate-screen" class="screen">
+    <header class="arena-header">
+        <button class="back-btn" onclick="goHome()">← BACK</button>
+        <div class="arena-title">⚡ DEBATE ARENA ⚡</div>
+        <div class="live-dot">● LIVE</div>
+    </header>
+
+    <!-- Topic Input Box -->
+    <div class="topic-zone" id="topic-zone">
+        <label>CHOOSE YOUR BATTLEGROUND</label>
+        <div class="topic-row">
+            <input type="text" id="topic" placeholder="Enter a debate topic..." />
+            <button class="start-btn" onclick="startDebate()">🥊 START BATTLE</button>
+        </div>
+    </div>
+
+    <!-- Main Arena (hidden until debate starts) -->
+    <div id="arena-floor" style="display:none">
+
+        <div class="topic-banner" id="topic-banner"></div>
+
+        <div class="battle-grid">
+            <!-- Left Fighter -->
+            <div class="fighter-sidebar side-a">
+                <div class="fs-avatar" id="av-a">
+                    <div class="fs-face">
+                        <div class="fs-eyes"><b></b><b></b></div>
+                        <div class="fs-brows"><b></b><b></b></div>
+                        <div class="fs-mouth" id="mouth-a">—</div>
+                    </div>
+                    <div class="fs-body blue-body"></div>
+                    <div class="fs-glow glow-blue"></div>
+                </div>
+                <div class="fs-name blue-txt">MODEL A</div>
+                <div class="fs-role">PRO</div>
+                <div class="think-bubble" id="tb-a">
+                    thinking<div class="tdots"><i></i><i></i><i></i></div>
+                </div>
+            </div>
+
+            <!-- Chat Window -->
+            <div class="chat-zone">
+                <div class="chat-box" id="chat-box">
+                    <div class="chat-placeholder" id="chat-ph">
+                        <span>⚔️</span><p>The debate will unfold here...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Fighter -->
+            <div class="fighter-sidebar side-b">
+                <div class="fs-avatar" id="av-b">
+                    <div class="fs-face">
+                        <div class="fs-eyes"><b></b><b></b></div>
+                        <div class="fs-brows brows-flip"><b></b><b></b></div>
+                        <div class="fs-mouth" id="mouth-b">—</div>
+                    </div>
+                    <div class="fs-body red-body"></div>
+                    <div class="fs-glow glow-red"></div>
+                </div>
+                <div class="fs-name red-txt">MODEL B</div>
+                <div class="fs-role">CON</div>
+                <div class="think-bubble tb-right" id="tb-b">
+                    thinking<div class="tdots"><i></i><i></i><i></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Judge Section -->
+        <div class="judge-zone" id="judge-zone" style="display:none">
+            <div class="judge-podium">
+                <div class="judge-av" id="judge-av">
+                    <div class="judge-hat-top">🎩</div>
+                    <div class="judge-faceblock">
+                        <div class="j-eyes"><b></b><b></b></div>
+                        <div class="j-brows"><b></b><b></b></div>
+                        <div class="j-nose">▾</div>
+                        <div class="j-mustache">〰〰〰</div>
+                        <div class="j-mouth" id="j-mouth">—</div>
+                    </div>
+                    <div class="j-robe"></div>
+                    <div class="j-glow"></div>
+                </div>
+                <div class="j-name">SIR VERDICT</div>
+                <div class="j-badge">HEAD JUDGE</div>
+                <div class="j-think" id="j-think">
+                    Deliberating...<div class="tdots"><i></i><i></i><i></i></div>
+                </div>
+            </div>
+
+            <div class="verdict-box" id="verdict-box" style="display:none">
+                <div class="verdict-top">🔨 VERDICT 🔨</div>
+                <div class="verdict-body" id="verdict-body"></div>
+            </div>
+        </div>
+
+        <!-- Winner Declaration -->
+        <div class="winner-overlay" id="winner-overlay" style="display:none">
+            <div class="winner-flash"></div>
+            <div class="confetti" id="confetti-box"></div>
+            <div class="winner-card">
+                <div class="win-trophy">🏆</div>
+                <div class="win-label">AND THE WINNER IS...</div>
+                <div class="win-name" id="win-name"></div>
+                <div class="win-sub" id="win-sub"></div>
+
+                <div class="win-countdown" id="win-countdown" style="display:none">
+                    <div class="countdown-ring">
+                        <svg viewBox="0 0 60 60">
+                            <circle class="ring-bg" cx="30" cy="30" r="26"/>
+                            <circle class="ring-fill" id="countdown-ring-fill" cx="30" cy="30" r="26"/>
+                        </svg>
+                        <span id="countdown-num">10</span>
+                    </div>
+                    <p class="countdown-label">New battle available in...</p>
+                </div>
+
+                <button class="rematch-btn" onclick="resetDebate()">⚡ START NEW BATTLE</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-section" id="stats"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
